@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -32,8 +31,7 @@ class SummaryScreen extends ConsumerWidget {
                       fontWeight: FontWeight.w600)),
               SizedBox(height: 8),
               Text('Add some expenses to see your summary',
-                  style:
-                      TextStyle(color: AppTheme.textMuted, fontSize: 14)),
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 14)),
             ],
           ),
         ),
@@ -64,7 +62,7 @@ class SummaryScreen extends ConsumerWidget {
           const SizedBox(height: 16),
 
           // ── Category breakdown ────────────────────────────────────────
-          _SectionTitle('Category Breakdown'),
+          const _SectionTitle('Category Breakdown'),
           const SizedBox(height: 10),
           ...sorted.asMap().entries.map((entry) {
             final i = entry.key;
@@ -80,7 +78,7 @@ class SummaryScreen extends ConsumerWidget {
           const SizedBox(height: 16),
 
           // ── Recent activity ───────────────────────────────────────────
-          _SectionTitle('Recent Activity'),
+          const _SectionTitle('Recent Activity'),
           const SizedBox(height: 10),
           _RecentActivity(expenses: allExpenses.take(5).toList()),
 
@@ -172,8 +170,7 @@ class _TotalCard extends StatelessWidget {
 class _PieChartCard extends StatefulWidget {
   final Map<String, double> categoryTotals;
   final double total;
-  const _PieChartCard(
-      {required this.categoryTotals, required this.total});
+  const _PieChartCard({required this.categoryTotals, required this.total});
 
   @override
   State<_PieChartCard> createState() => _PieChartCardState();
@@ -204,9 +201,7 @@ class _PieChartCardState extends State<_PieChartCard> {
           fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
-        badgeWidget: isTouched
-            ? null
-            : null,
+        badgeWidget: isTouched ? null : null,
       );
     }).toList();
 
@@ -323,8 +318,7 @@ class _CategoryRow extends StatelessWidget {
 
     return Animate(
       effects: [
-        FadeEffect(
-            delay: Duration(milliseconds: index * 60), duration: 250.ms),
+        FadeEffect(delay: Duration(milliseconds: index * 60), duration: 250.ms),
         SlideEffect(
           begin: const Offset(0.05, 0),
           end: Offset.zero,
@@ -414,8 +408,8 @@ class _RecentActivity extends StatelessWidget {
           return Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 14, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Row(
                   children: [
                     Text(
@@ -456,8 +450,7 @@ class _RecentActivity extends StatelessWidget {
                   ],
                 ),
               ),
-              if (i < expenses.length - 1)
-                const Divider(height: 1, indent: 40),
+              if (i < expenses.length - 1) const Divider(height: 1, indent: 40),
             ],
           );
         }).toList(),

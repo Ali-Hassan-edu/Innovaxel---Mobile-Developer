@@ -5,6 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'models/expense.dart';
 import 'utils/app_theme.dart';
+import 'screens/splash_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/summary_screen.dart';
 
@@ -45,7 +46,10 @@ class ExpenseTrackerApp extends StatelessWidget {
       title: 'Expense Tracker',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      home: const MainShell(),
+      home: const SplashScreen(),
+      routes: {
+        '/home': (context) => const MainShell(),
+      },
     );
   }
 }

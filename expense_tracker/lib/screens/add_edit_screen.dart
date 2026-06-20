@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:intl/intl.dart';
 import '../models/expense.dart';
 import '../providers/expense_provider.dart';
 import '../utils/app_theme.dart';
@@ -61,7 +60,7 @@ class _AddEditScreenState extends ConsumerState<AddEditScreen> {
             surface: AppTheme.surfaceElevated,
             onSurface: AppTheme.textPrimary,
           ),
-          dialogBackgroundColor: AppTheme.surface,
+          dialogTheme: const DialogThemeData(backgroundColor: AppTheme.surface),
         ),
         child: child!,
       ),
@@ -116,7 +115,7 @@ class _AddEditScreenState extends ConsumerState<AddEditScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // ── Title ───────────────────────────────────────────────────
-              _FieldLabel('Title'),
+              const _FieldLabel('Title'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _titleCtrl,
@@ -139,7 +138,7 @@ class _AddEditScreenState extends ConsumerState<AddEditScreen> {
               const SizedBox(height: 20),
 
               // ── Amount ──────────────────────────────────────────────────
-              _FieldLabel('Amount (Rs)'),
+              const _FieldLabel('Amount (Rs)'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _amountCtrl,
@@ -164,12 +163,15 @@ class _AddEditScreenState extends ConsumerState<AddEditScreen> {
                   if (val > 10000000) return 'Amount seems too large';
                   return null;
                 },
-              ).animate().fadeIn(duration: 200.ms, delay: 50.ms).slideY(begin: 0.1),
+              )
+                  .animate()
+                  .fadeIn(duration: 200.ms, delay: 50.ms)
+                  .slideY(begin: 0.1),
 
               const SizedBox(height: 20),
 
               // ── Category ─────────────────────────────────────────────────
-              _FieldLabel('Category'),
+              const _FieldLabel('Category'),
               const SizedBox(height: 10),
               _CategorySelector(
                 selected: _selectedCategory,
@@ -179,13 +181,13 @@ class _AddEditScreenState extends ConsumerState<AddEditScreen> {
               const SizedBox(height: 20),
 
               // ── Date ─────────────────────────────────────────────────────
-              _FieldLabel('Date'),
+              const _FieldLabel('Date'),
               const SizedBox(height: 8),
               GestureDetector(
                 onTap: _pickDate,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
                     color: AppTheme.surfaceElevated,
                     borderRadius: BorderRadius.circular(10),
@@ -214,7 +216,7 @@ class _AddEditScreenState extends ConsumerState<AddEditScreen> {
               const SizedBox(height: 20),
 
               // ── Notes ─────────────────────────────────────────────────────
-              _FieldLabel('Notes  (optional)'),
+              const _FieldLabel('Notes  (optional)'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _notesCtrl,
@@ -302,10 +304,11 @@ class _CategorySelector extends StatelessWidget {
           onTap: () => onChanged(name),
           child: AnimatedContainer(
             duration: 180.ms,
-            padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: isSelected ? color.withOpacity(0.15) : AppTheme.surfaceElevated,
+              color: isSelected
+                  ? color.withOpacity(0.15)
+                  : AppTheme.surfaceElevated,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                 color: isSelected ? color : AppTheme.border,
@@ -322,9 +325,7 @@ class _CategorySelector extends StatelessWidget {
                   style: TextStyle(
                     color: isSelected ? color : AppTheme.textSecondary,
                     fontSize: 13,
-                    fontWeight: isSelected
-                        ? FontWeight.w600
-                        : FontWeight.w400,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),
               ],

@@ -9,7 +9,7 @@ const _uuid = Uuid();
 // ── Filter State ─────────────────────────────────────────────────────────────
 
 class ExpenseFilter {
-  final String? category;   // null = all categories
+  final String? category; // null = all categories
   final DateTime? from;
   final DateTime? to;
 
@@ -95,8 +95,7 @@ class ExpenseNotifier extends StateNotifier<List<Expense>> {
 
 // ── Providers ─────────────────────────────────────────────────────────────────
 
-final expenseProvider =
-    StateNotifierProvider<ExpenseNotifier, List<Expense>>(
+final expenseProvider = StateNotifierProvider<ExpenseNotifier, List<Expense>>(
   (ref) => ExpenseNotifier(),
 );
 
@@ -113,7 +112,9 @@ final filteredExpensesProvider = Provider<List<Expense>>((ref) {
     if (filter.category != null && e.category != filter.category) return false;
     if (filter.from != null && e.date.isBefore(filter.from!)) return false;
     if (filter.to != null &&
-        e.date.isAfter(filter.to!.add(const Duration(days: 1)))) return false;
+        e.date.isAfter(filter.to!.add(const Duration(days: 1)))) {
+      return false;
+    }
     return true;
   }).toList();
 });
